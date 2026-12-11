@@ -5,17 +5,20 @@ import {
   ArrowLeft,
   BarChart3,
   Bookmark,
+  Facebook,
   FolderGit2,
   Github,
   Heart,
   Home,
   Image as ImageIcon,
+  Instagram,
   Link2,
   Mail,
   MapPin,
   MessageCircle,
   Moon,
   MoreHorizontal,
+  Music2,
   Pin,
   Repeat2,
   Search,
@@ -35,6 +38,12 @@ const EMAIL = "reyzzprjkt@gmail.com";
 const MACOS_URL = "https://macos-reyzzprjkt.vercel.app";
 const WINDOWS_URL = "https://windows-reyzzprjkt.vercel.app";
 const REPO_URL = "https://github.com/kuldeeprajput-dev/macos-portfolio";
+
+const SOCIALS = [
+  { label: "instagram.com/rezzzackrmn", short: "Instagram", href: "https://instagram.com/rezzzackrmn", icon: Instagram },
+  { label: "facebook.com/rizqiwoii27", short: "Facebook", href: "https://facebook.com/rizqiwoii27", icon: Facebook },
+  { label: "tiktok.com/@reyzzprjkt", short: "TikTok", href: "https://tiktok.com/@reyzzprjkt", icon: Music2 },
+];
 
 const BIO =
   "Halo, gw Rizqi — freelance vibe engineer dari Ngoro, Jombang. Gw suka desain dan bangun website yang terasa hidup, detail, dan enak dipakai — yang bikin orang berhenti sebentar buat bilang, 'eh, ini keren juga.' Prinsipnya simpel: Just Do It.";
@@ -644,8 +653,20 @@ export default function Page() {
               rel="noreferrer"
               className="flex items-center gap-1 font-medium text-ink underline decoration-faint underline-offset-2 hover:decoration-ink"
             >
-              <Link2 size={17} aria-hidden /> github.com/reyzzprjkt
+              <Github size={17} aria-hidden /> GitHub
             </a>
+            {SOCIALS.map((s) => (
+              <a
+                key={s.short}
+                href={s.href}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`${s.short} Rizqi`}
+                className="flex items-center gap-1 font-medium text-ink underline decoration-faint underline-offset-2 hover:decoration-ink"
+              >
+                <s.icon size={17} aria-hidden /> {s.short}
+              </a>
+            ))}
           </p>
           <p className="mt-3 flex gap-5 text-[15px] text-muted">
             <span>
@@ -792,6 +813,14 @@ export default function Page() {
             <a href={GITHUB_URL} target="_blank" rel="noreferrer" className="font-medium text-ink underline decoration-faint underline-offset-2">
               GitHub
             </a>
+            {SOCIALS.map((s) => (
+              <span key={s.short}>
+                {" · "}
+                <a href={s.href} target="_blank" rel="noreferrer" className="font-medium text-ink underline decoration-faint underline-offset-2">
+                  {s.short}
+                </a>
+              </span>
+            ))}
             {" · "}
             <a href={`mailto:${EMAIL}`} className="font-medium text-ink underline decoration-faint underline-offset-2">
               Email
@@ -867,6 +896,14 @@ export default function Page() {
           <a href={GITHUB_URL} target="_blank" rel="noreferrer" className="hover:underline">
             GitHub
           </a>
+          {SOCIALS.map((s) => (
+            <span key={s.short}>
+              {" · "}
+              <a href={s.href} target="_blank" rel="noreferrer" className="hover:underline">
+                {s.short}
+              </a>
+            </span>
+          ))}
           {" · "}
           <a href={`mailto:${EMAIL}`} className="hover:underline">
             Email
