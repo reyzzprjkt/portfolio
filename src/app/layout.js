@@ -11,7 +11,7 @@ export const metadata = {
   metadataBase: new URL("https://reyzzprjkt.my.id"),
   title: "Rizqi (@reyzzprjkt) — Freelance Vibe Engineer",
   description:
-    "Halo, gw Rizqi — freelance vibe engineer dari Ngoro, Jombang. Gw suka desain dan bangun website yang terasa hidup, detail, dan enak dipakai. Just Do It.",
+    "Halo, gw Rizqi dari Ngoro, Jombang. Gw suka bikin website yang gak cuma enak dilihat, tapi juga enak dipakai. Sisanya? Just Do It.",
   icons: {
     icon: "/favicon.svg",
   },
@@ -21,14 +21,14 @@ export const metadata = {
     siteName: "Rizqi — Freelance Vibe Engineer",
     title: "Rizqi (@reyzzprjkt) — Freelance Vibe Engineer",
     description:
-      "Freelance vibe engineer dari Ngoro, Jombang. Desain dan bangun website yang terasa hidup, detail, dan enak dipakai. Just Do It.",
+      "Freelance vibe engineer dari Ngoro, Jombang. Bikin website yang gak cuma enak dilihat, tapi juga enak dipakai. Just Do It.",
     locale: "id_ID",
   },
   twitter: {
     card: "summary_large_image",
     title: "Rizqi (@reyzzprjkt) — Freelance Vibe Engineer",
     description:
-      "Freelance vibe engineer dari Ngoro, Jombang. Desain dan bangun website yang terasa hidup, detail, dan enak dipakai. Just Do It.",
+      "Freelance vibe engineer dari Ngoro, Jombang. Bikin website yang gak cuma enak dilihat, tapi juga enak dipakai. Just Do It.",
   },
 };
 
