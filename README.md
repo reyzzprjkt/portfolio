@@ -1,19 +1,34 @@
-# Portfolio Utama — Rizqi
+# Portfolio — Rizqi
 
-Website hub portfolio Rizqi (Freelance Vibe Engineer), gaya profil X/Twitter.
-Template/UI monochrome hitam-putih-abu; foto (avatar + screenshot project) tetap berwarna.
-Bahasa campur EN-ID.
+**English** | [Bahasa Indonesia](README.id.md)
 
-- Stack: Next.js + React + Tailwind CSS (JavaScript)
-- Tab: Posts (project + repost repo fork), Media (screenshot), Likes (repo yang di-star di GitHub)
-- Project: macOS Portfolio (live), Windows Portfolio (in progress)
-- Versi sebelumnya (v4, gaya kuldeeprajput.in) ada di commit `1e143bb`
+**Live: [reyzzprjkt.vercel.app](https://reyzzprjkt.vercel.app)**
 
-## Jalanin lokal
+![Portfolio screenshot](docs/screenshot.jpg)
+
+Hi, I'm Rizqi — a freelance vibe engineer from Ngoro, Jombang, Indonesia. *Just Do It.*
+
+This is my main portfolio hub, styled like an X profile: monochrome UI, colour photos. My projects show up as posts, so you can just scroll through them like a profile feed.
+
+## What's inside
+
+- **Posts** — my live projects: [macOS Portfolio](https://macos-reyzzprjkt.vercel.app) and [Windows Portfolio](https://windows-reyzzprjkt.vercel.app), one click to try them
+- **Likes** — repos I've starred on GitHub, synced automatically
+- **Reposts** — repos I've forked, also synced automatically
+- **Media** — project screenshots
+- GitHub, Instagram, Facebook, and TikTok links on the profile, straight to my real accounts
+
+## Tech stack
+
+Next.js 16 · React 19 · Tailwind CSS 4 · JavaScript
+
+## Run locally
 
 ```bash
 npm install
 npm run dev
 ```
 
-Production build: `npm run build`, lalu `npm run start`.
+## Credit
+
+The profile look is inspired by X. Thanks for the idea 🙏
