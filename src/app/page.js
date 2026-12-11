@@ -33,6 +33,7 @@ import HeroBanner from "@/components/HeroBanner";
 const GITHUB_URL = "https://github.com/reyzzprjkt";
 const EMAIL = "reyzzprjkt@gmail.com";
 const MACOS_URL = "https://macos-reyzzprjkt.vercel.app";
+const WINDOWS_URL = "https://windows-reyzzprjkt.vercel.app";
 const REPO_URL = "https://github.com/kuldeeprajput-dev/macos-portfolio";
 
 const BIO =
@@ -76,11 +77,12 @@ const POSTS = [
     kind: "post",
     author: "Rizqi",
     handle: "@reyzzprjkt",
-    time: "Coming soon",
-    text: "Lagi masak yang berikutnya: Windows 11 di browser. Taskbar tengah, Start menu, Settings beneran — detail rasa Windows-nya dikejar satu-satu. Coming soon 👀 #NextJS #React",
+    time: "Live",
+    text: "Windows 11, tapi di browser. Taskbar tengah, Start menu, Settings beneran — boot sampai desktop-nya berasa Windows asli. Cobain sendiri 👇 #NextJS #React",
+    link: { label: "windows-reyzzprjkt.vercel.app", href: WINDOWS_URL },
     image: "/projects/windows.jpg",
     alt: "Screenshot Windows Portfolio — desktop Windows 11 di browser",
-    searchText: "windows portfolio next.js react tailwind javascript coming soon",
+    searchText: "windows portfolio next.js react tailwind javascript live",
   },
   {
     id: "repost-macos-repo",
