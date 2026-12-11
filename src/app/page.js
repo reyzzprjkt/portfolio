@@ -35,8 +35,8 @@ import HeroBanner from "@/components/HeroBanner";
 
 const GITHUB_URL = "https://github.com/reyzzprjkt";
 const EMAIL = "reyzzprjkt@gmail.com";
-const MACOS_URL = "https://macos-reyzzprjkt.vercel.app";
-const WINDOWS_URL = "https://windows-reyzzprjkt.vercel.app";
+const MACOS_URL = "https://macos.reyzzprjkt.my.id";
+const WINDOWS_URL = "https://windows.reyzzprjkt.my.id";
 const REPO_URL = "https://github.com/kuldeeprajput-dev/macos-portfolio";
 
 const SOCIALS = [
@@ -76,7 +76,7 @@ const POSTS = [
     handle: "@reyzzprjkt",
     time: "Pinned",
     text: "macOS, tapi di browser. Desktop-nya beneran bisa dipakai — buka jendela, geser-geser, atur-atur — dan pas dibuka di HP berubah jadi pengalaman iOS. Cobain sendiri 👇 #NextJS #React",
-    link: { label: "macos-reyzzprjkt.vercel.app", href: MACOS_URL },
+    link: { label: "macos.reyzzprjkt.my.id", href: MACOS_URL },
     image: "/projects/macos.jpg",
     alt: "Screenshot macOS Portfolio — desktop macOS di browser dengan jendela Safari terbuka",
     searchText: "macos portfolio next.js react tailwind javascript live",
@@ -88,7 +88,7 @@ const POSTS = [
     handle: "@reyzzprjkt",
     time: "Live",
     text: "Windows 11, tapi di browser. Taskbar tengah, Start menu, Settings beneran — boot sampai desktop-nya berasa Windows asli. Cobain sendiri 👇 #NextJS #React",
-    link: { label: "windows-reyzzprjkt.vercel.app", href: WINDOWS_URL },
+    link: { label: "windows.reyzzprjkt.my.id", href: WINDOWS_URL },
     image: "/projects/windows.jpg",
     alt: "Screenshot Windows Portfolio — desktop Windows 11 di browser",
     searchText: "windows portfolio next.js react tailwind javascript live",
@@ -780,10 +780,10 @@ export default function Page() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src="/projects/macos.jpg" alt="Screenshot macOS Portfolio" className="h-full w-full object-cover transition-opacity hover:opacity-85" loading="lazy" />
               </a>
-              <div className="aspect-square overflow-hidden">
+              <a href={WINDOWS_URL} target="_blank" rel="noreferrer" className="block aspect-square overflow-hidden">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/projects/windows.jpg" alt="Screenshot Windows Portfolio" className="h-full w-full object-cover" loading="lazy" />
-              </div>
+                <img src="/projects/windows.jpg" alt="Screenshot Windows Portfolio" className="h-full w-full object-cover transition-opacity hover:opacity-85" loading="lazy" />
+              </a>
               <div className="aspect-square overflow-hidden">
                 <Avatar className="h-full w-full object-cover" />
               </div>
@@ -887,7 +887,7 @@ export default function Page() {
               </span>
             </span>
             <span className="mt-0.5 block text-[13px] text-muted">
-              macos-reyzzprjkt.vercel.app
+              macos.reyzzprjkt.my.id
             </span>
           </a>
         </section>

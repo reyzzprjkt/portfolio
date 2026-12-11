@@ -8,11 +8,27 @@ const inter = Inter({
 });
 
 export const metadata = {
+  metadataBase: new URL("https://reyzzprjkt.my.id"),
   title: "Rizqi (@reyzzprjkt) — Freelance Vibe Engineer",
   description:
     "Halo, gw Rizqi — freelance vibe engineer dari Ngoro, Jombang. Gw suka desain dan bangun website yang terasa hidup, detail, dan enak dipakai. Just Do It.",
   icons: {
     icon: "/favicon.svg",
+  },
+  openGraph: {
+    type: "website",
+    url: "https://reyzzprjkt.my.id",
+    siteName: "Rizqi — Freelance Vibe Engineer",
+    title: "Rizqi (@reyzzprjkt) — Freelance Vibe Engineer",
+    description:
+      "Freelance vibe engineer dari Ngoro, Jombang. Desain dan bangun website yang terasa hidup, detail, dan enak dipakai. Just Do It.",
+    locale: "id_ID",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Rizqi (@reyzzprjkt) — Freelance Vibe Engineer",
+    description:
+      "Freelance vibe engineer dari Ngoro, Jombang. Desain dan bangun website yang terasa hidup, detail, dan enak dipakai. Just Do It.",
   },
 };
 
