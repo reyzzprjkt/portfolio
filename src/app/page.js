@@ -84,17 +84,44 @@ const POSTS = [
     alt: "Screenshot Windows Portfolio — desktop Windows 11 di browser",
     searchText: "windows portfolio next.js react tailwind javascript live",
   },
-  {
-    id: "repost-macos-repo",
-    kind: "repost",
-    author: "kuldeeprajput-dev",
-    handle: "@kuldeeprajput-dev",
-    time: "GitHub",
-    text: "Repo yang jadi referensi awal gw belajar bikin pengalaman desktop di browser. Respect 🙏",
-    repo: REPO,
-    searchText: "kuldeeprajput macos-portfolio github fork repost javascript",
-  },
 ];
+
+const FALLBACK_REPOST = {
+  id: "repost-kuldeeprajput-dev-macos-portfolio",
+  kind: "repost",
+  author: "kuldeeprajput-dev",
+  handle: "@kuldeeprajput-dev",
+  time: "GitHub",
+  text: "Repo yang jadi referensi awal gw belajar bikin pengalaman desktop di browser. Respect 🙏",
+  repo: REPO,
+  searchText: "kuldeeprajput macos-portfolio github fork repost javascript",
+};
+
+/* Map a GitHub API repo to the card shape used on this page. */
+function mapRepo(r) {
+  return {
+    owner: r.owner?.login || "",
+    name: r.name,
+    description: r.description || "",
+    language: r.language || "—",
+    href: r.html_url,
+    stars: r.stargazers_count,
+  };
+}
+
+function forkToPost(r) {
+  const repo = mapRepo(r);
+  return {
+    id: `repost-${repo.owner}-${repo.name}`,
+    kind: "repost",
+    author: repo.owner,
+    handle: `@${repo.owner}`,
+    time: "GitHub",
+    text: "Repo yang gw fork di GitHub.",
+    repo,
+    searchText: `${repo.owner} ${repo.name} github fork repost ${repo.language}`.toLowerCase(),
+  };
+}
 
 const TABS = [
   { id: "posts", label: "Posts" },
@@ -140,12 +167,22 @@ function RepoCard({ repo, starred = false }) {
           <Star size={17} className="ml-auto shrink-0 fill-current" aria-label="Di-star oleh Rizqi" />
         )}
       </span>
-      <span className="mt-1.5 block text-[15px] leading-snug text-muted">
-        {repo.description}
-      </span>
-      <span className="mt-2.5 flex items-center gap-1.5 text-[13px] text-muted">
-        <span className="h-3 w-3 rounded-full bg-faint" aria-hidden />
-        {repo.language}
+      {repo.description && (
+        <span className="mt-1.5 block text-[15px] leading-snug text-muted">
+          {repo.description}
+        </span>
+      )}
+      <span className="mt-2.5 flex items-center gap-3 text-[13px] text-muted">
+        <span className="flex items-center gap-1.5">
+          <span className="h-3 w-3 rounded-full bg-faint" aria-hidden />
+          {repo.language}
+        </span>
+        {typeof repo.stars === "number" && (
+          <span className="flex items-center gap-1">
+            <Star size={13} aria-hidden />
+            {repo.stars.toLocaleString("id-ID")}
+          </span>
+        )}
       </span>
     </a>
   );
@@ -299,6 +336,8 @@ export default function Page() {
   const [bookmarks, setBookmarks] = useState(() => new Set());
   const [reposts, setReposts] = useState(() => new Set());
   const [toast, setToast] = useState("");
+  const [starredRepos, setStarredRepos] = useState([REPO]);
+  const [repostPosts, setRepostPosts] = useState([FALLBACK_REPOST]);
   const [showAllSkills, setShowAllSkills] = useState(false);
   const [skillsFlash, setSkillsFlash] = useState(false);
   const skillsRef = useRef(null);
@@ -309,6 +348,57 @@ export default function Page() {
     setLikes(loadSet("rizqi-x-likes"));
     setBookmarks(loadSet("rizqi-x-bookmarks"));
     setReposts(loadSet("rizqi-x-reposts"));
+  }, []);
+
+  /* Likes = repos Rizqi starred, Reposts = repos he forked.
+     Pulled live from the public GitHub API (no token needed), cached
+     for an hour in localStorage; the hardcoded repo above is the
+     fallback if GitHub is unreachable or rate-limited. */
+  useEffect(() => {
+    const KEY = "rizqi-github-activity";
+    const apply = (data) => {
+      if (Array.isArray(data.starred) && data.starred.length) {
+        setStarredRepos(data.starred);
+      }
+      if (Array.isArray(data.forks)) {
+        setRepostPosts(data.forks);
+      }
+    };
+    try {
+      const cached = JSON.parse(localStorage.getItem(KEY) || "null");
+      if (cached && Date.now() - cached.at < 60 * 60 * 1000) {
+        apply(cached);
+        return;
+      }
+    } catch {
+      /* ignore */
+    }
+    (async () => {
+      try {
+        const [starredRes, reposRes] = await Promise.all([
+          fetch("https://api.github.com/users/reyzzprjkt/starred?per_page=30"),
+          fetch("https://api.github.com/users/reyzzprjkt/repos?per_page=100&sort=created&direction=desc"),
+        ]);
+        if (!starredRes.ok || !reposRes.ok) return;
+        const [starredJson, reposJson] = await Promise.all([
+          starredRes.json(),
+          reposRes.json(),
+        ]);
+        const data = {
+          at: Date.now(),
+          starred: starredJson.map(mapRepo),
+          forks: reposJson.filter((r) => r.fork).map(forkToPost),
+        };
+        apply(data);
+        try {
+          localStorage.setItem(KEY, JSON.stringify(data));
+        } catch {
+          /* ignore */
+        }
+      } catch {
+        /* offline / rate-limited: keep fallback */
+      }
+    })();
   }, []);
 
   const toggleTheme = () => {
@@ -365,13 +455,18 @@ export default function Page() {
     }
   };
 
+  const allPosts = useMemo(
+    () => [...POSTS, ...repostPosts],
+    [repostPosts],
+  );
+
   const filteredPosts = useMemo(() => {
     const q = query.trim().toLowerCase();
-    if (!q) return POSTS;
-    return POSTS.filter((p) =>
+    if (!q) return allPosts;
+    return allPosts.filter((p) =>
       `${p.author} ${p.text} ${p.searchText}`.toLowerCase().includes(q),
     );
-  }, [query]);
+  }, [query, allPosts]);
 
   const goTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
   const goPosts = () => {
@@ -502,7 +597,7 @@ export default function Page() {
           </button>
           <div className="min-w-0 flex-1 leading-tight">
             <h1 className="truncate text-xl font-extrabold">Rizqi</h1>
-            <p className="text-[13px] text-muted">{POSTS.length} posts</p>
+            <p className="text-[13px] text-muted">{allPosts.length} posts</p>
           </div>
           <button
             type="button"
@@ -683,8 +778,10 @@ export default function Page() {
                 <Star size={17} className="fill-current text-ink" aria-hidden />
                 Repo yang gw kasih star di GitHub.
               </p>
-              <div className="px-4">
-                <RepoCard repo={REPO} starred />
+              <div className="flex flex-col gap-3 px-4">
+                {starredRepos.map((repo) => (
+                  <RepoCard key={`${repo.owner}/${repo.name}`} repo={repo} starred />
+                ))}
               </div>
             </section>
           )}
