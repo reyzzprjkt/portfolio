@@ -287,13 +287,9 @@ export default function Home() {
           font-family: "Segoe UI", system-ui, sans-serif; background: #050a1e;
         }
         .bg {
-          position: fixed; inset: -4%; background-size: cover; background-position: center;
+          position: fixed; inset: 0; background-size: cover; background-position: center;
           filter: saturate(1.05);
-          animation: kenburns 24s ease-in-out infinite alternate;
-        }
-        @keyframes kenburns {
-          from { transform: scale(1) translate(0, 0); }
-          to { transform: scale(1.09) translate(-1.2%, 1%); }
+          
         }
         .wave-bg {
           position: fixed; inset: 0; z-index: 0; pointer-events: none;
@@ -301,15 +297,15 @@ export default function Home() {
           animation: fade .5s ease;
         }
         .wave-bg svg { width: 100%; height: 100%; display: block; }
-        .wave { animation: drift 9s ease-in-out infinite alternate; }
-        .w1 { animation-duration: 11s; opacity: .75; }
-        .w2 { animation-duration: 8s; }
-        .w3 { animation-duration: 12s; opacity: .6; }
-        .w4 { animation-duration: 10s; opacity: .45; }
-        .w5 { animation-duration: 13s; opacity: .35; }
+        .wave { animation: drift 7s ease-in-out infinite alternate; will-change: transform; }
+        .w1 { animation-duration: 8.5s; opacity: .75; }
+        .w2 { animation-duration: 6s; }
+        .w3 { animation-duration: 9.5s; opacity: .6; }
+        .w4 { animation-duration: 7.5s; opacity: .45; }
+        .w5 { animation-duration: 10.5s; opacity: .35; }
         @keyframes drift {
-          from { transform: translateX(-36px) translateY(0); }
-          to { transform: translateX(36px) translateY(-16px); }
+          from { transform: translateX(-90px) translateY(26px); }
+          to { transform: translateX(90px) translateY(-34px); }
         }
         .shade {
           position: fixed; inset: 0;
@@ -506,7 +502,7 @@ export default function Home() {
           .about :global(.about-av) { width: 96px; height: 96px; }
         }
         @media (prefers-reduced-motion: reduce) {
-          .hero, .about, .wave-bg, .wave, .bg { animation: none; }
+          .hero, .about, .wave-bg, .wave { animation: none; }
           .tile, .bg { transition: none; }
         }
       `}</style>
