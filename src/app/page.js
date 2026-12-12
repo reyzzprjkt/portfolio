@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Search, Settings, MapPin, Github, Instagram, Facebook, Music2, Mail } from "lucide-react";
+import { Search, Settings, Lock, MapPin, Github, Instagram, Facebook, Music2, Mail } from "lucide-react";
 import Avatar from "@/components/Avatar";
 
 const EMAIL = "reyzzprjkt@gmail.com";
@@ -17,6 +17,7 @@ const PROJECTS = [
     label: "macos.reyzzprjkt.my.id",
     desc: "macOS beneran di browser — Finder, Dock, Stage Manager, sampai lock screen-nya hidup. Semua bisa diklik, bukan gambar diam.",
     meta: "Next.js · React · Zustand",
+    detail: ["Boot → lock screen → desktop, password apa aja bisa masuk", "Finder, Dock, Stage Manager, Spaces + Mission Control", "Window bisa di-drag, resize, snap, minimize genie", "Bahasa Inggris/Indonesia, mode HP ala iOS"],
   },
   {
     id: "windows",
@@ -26,6 +27,7 @@ const PROJECTS = [
     label: "windows.reyzzprjkt.my.id",
     desc: "Windows 11 di browser. Taskbar tengah, Start menu, Settings beneran — boot sampai desktop-nya berasa Windows asli.",
     meta: "Next.js · React · Tailwind CSS",
+    detail: ["Boot Windows → lock screen → desktop", "Taskbar tengah, Start menu, Search, Settings", "Window drag/resize/snap kayak Windows asli", "Wallpaper Bloom asli, ikon SVG"],
   },
   {
     id: "smk",
@@ -35,6 +37,7 @@ const PROJECTS = [
     label: "smkanomali.ontrial.my.id",
     desc: "Website sekolah + CMS: berita, galeri, jurusan, akun guru & siswa, PR to-do list, sampai PPDB online.",
     meta: "Next.js · Tailwind CSS · CMS",
+    detail: ["Berita, galeri, jurusan, agenda, prestasi", "CMS 3 role: Administrator, Guru, Siswa", "PR to-do list dari guru ke siswa", "PPDB online + upload PDF, kuota & saklar buka/tutup"],
   },
   { id: "soon1", name: "Coming Soon", soon: true, desc: "Project berikutnya lagi disiapin. Tunggu aja.", meta: "Segera hadir" },
   { id: "soon2", name: "Coming Soon", soon: true, desc: "Satu lagi masih rahasia. Yang jelas, gak bakal biasa aja.", meta: "Segera hadir" },
@@ -63,6 +66,7 @@ export default function Home() {
   const [tab, setTab] = useState("projects");
   const [sel, setSel] = useState(0);
   const [skill, setSkill] = useState(null);
+  const [detail, setDetail] = useState(false);
   const [clock, setClock] = useState("");
   const project = PROJECTS[sel];
 
@@ -92,7 +96,7 @@ export default function Home() {
 
   return (
     <main className="ps">
-      <div className="bg" style={{ backgroundImage: `url(${bg})` }} aria-hidden="true" />
+      <div className="bg" key={bg} style={{ backgroundImage: `url(${bg})` }} aria-hidden="true" />
       {(tab === "about" || project.soon) && (
         <div className="wave-bg" aria-hidden="true">
           <svg viewBox="0 0 1440 900" preserveAspectRatio="none">
@@ -147,7 +151,7 @@ export default function Home() {
                     onMouseEnter={() => setSel(i)}
                   >
                     {p.soon ? (
-                      <span className="q">?</span>
+                      <Lock className="q" size={44} strokeWidth={2.6} aria-hidden="true" />
                     ) : (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={p.img} alt="" />
@@ -166,21 +170,16 @@ export default function Home() {
             <section className="hero" key={project.id}>
               <p className="kicker">FREELANCE VIBE ENGINEER — NGORO, JOMBANG</p>
               <h1>
-                Rizqi
-                <br />
-                <b>Website yang Terasa Hidup</b>
+                <b>{project.name}</b>
               </h1>
-              <p className="sub">{GREETING}</p>
-              <p className="proj-desc">
-                <b>{project.name}.</b> {project.desc}
-              </p>
+              <p className="proj-desc">{project.desc}</p>
               <div className="row">
                 {project.soon ? (
                   <span className="open disabled" aria-disabled="true">Segera Hadir</span>
                 ) : (
                   <a className="open" href={project.href} target="_blank" rel="noreferrer">Buka Project</a>
                 )}
-                <a className="dots" href={`mailto:${EMAIL}`} aria-label="Kirim email ke Rizqi">···</a>
+                <button className="dots" onClick={() => setDetail(true)} aria-label={`Detail ${project.name}`}>···</button>
               </div>
             </section>
 
@@ -196,9 +195,9 @@ export default function Home() {
                 <p className="s">JavaScript · Zustand · GSAP · GitHub · Vercel</p>
               </div>
               <div className="card">
-                <p className="t">ABOUT</p>
-                <p className="v">@reyzzprjkt</p>
-                <p className="s">Profil, stack, dan sosmed ada di tab About</p>
+                <p className="t">STATUS</p>
+                <p className="v">{project.soon ? "Segera hadir" : "Live"}</p>
+                <p className="s">{project.soon ? "Lagi disiapin" : project.label}</p>
               </div>
             </div>
           </>
@@ -259,14 +258,42 @@ export default function Home() {
         )}
       </div>
 
+      {detail && (
+        <div className="overlay" role="dialog" aria-modal="true" aria-label={`Detail ${project.name}`} onClick={() => setDetail(false)}>
+          <div className="sheet" onClick={(e) => e.stopPropagation()}>
+            {!project.soon && <img className="sheet-img" src={project.img} alt="" />}
+            <div className="sheet-body">
+              <p className="kicker">{project.soon ? "SEGERA HADIR" : `LIVE · ${project.label}`}</p>
+              <h2>{project.name}</h2>
+              <p className="sheet-desc">{project.desc}</p>
+              {project.detail && (
+                <ul className="sheet-list">
+                  {project.detail.map((d) => <li key={d}>{d}</li>)}
+                </ul>
+              )}
+              <p className="sheet-meta">{project.meta}</p>
+              <div className="row">
+                {!project.soon && <a className="open" href={project.href} target="_blank" rel="noreferrer">Buka Project</a>}
+                <button className="close-btn" onClick={() => setDetail(false)}>Tutup</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
       <style jsx>{`
         .ps {
           position: relative; min-height: 100vh; color: #fff; overflow-x: hidden;
           font-family: "Segoe UI", system-ui, sans-serif; background: #050a1e;
         }
         .bg {
-          position: fixed; inset: 0; background-size: cover; background-position: center;
-          transition: background-image .45s ease; filter: saturate(1.05);
+          position: fixed; inset: -4%; background-size: cover; background-position: center;
+          filter: saturate(1.05);
+          animation: kenburns 24s ease-in-out infinite alternate;
+        }
+        @keyframes kenburns {
+          from { transform: scale(1) translate(0, 0); }
+          to { transform: scale(1.09) translate(-1.2%, 1%); }
         }
         .wave-bg {
           position: fixed; inset: 0; z-index: 0; pointer-events: none;
@@ -353,6 +380,26 @@ export default function Home() {
           backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center;
           font-size: 20px; letter-spacing: 2px; color: #fff;
         }
+        .overlay {
+          position: fixed; inset: 0; z-index: 20; background: rgba(2,6,23,.62);
+          backdrop-filter: blur(8px); display: grid; place-items: center; padding: 20px;
+          animation: fade .25s ease;
+        }
+        .sheet {
+          width: min(560px, 100%); max-height: 88vh; overflow: auto; border-radius: 24px;
+          background: rgba(15,23,42,.92); border: 1px solid rgba(255,255,255,.25); color: #fff;
+        }
+        .sheet-img { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; }
+        .sheet-body { padding: 24px 26px 28px; }
+        .sheet-body h2 { font-size: 32px; margin: 8px 0 10px; }
+        .sheet-desc { line-height: 1.6; color: rgba(255,255,255,.85); font-weight: 300; }
+        .sheet-list { margin: 16px 0 0 18px; line-height: 1.9; color: rgba(255,255,255,.9); }
+        .sheet-meta { margin-top: 16px; font-weight: 700; font-size: 14px; letter-spacing: 1px; }
+        .close-btn {
+          min-height: 52px; padding: 0 26px; border-radius: 999px; cursor: pointer;
+          background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.3);
+          color: #fff; font: inherit; font-weight: 700;
+        }
         .cards { display: flex; gap: 16px; padding: 50px 54px 48px; flex-wrap: wrap; }
         .card {
           flex: 1; min-width: 240px; max-width: 320px; background: rgba(13,20,38,.55);
@@ -433,13 +480,33 @@ export default function Home() {
           .sel-label b { font-size: 17px; }
           .sel-label span { font-size: 13px; }
           .hero { padding: 36px 20px 0; }
-          .cards { padding: 36px 20px 44px; }
+          .overlay {
+          position: fixed; inset: 0; z-index: 20; background: rgba(2,6,23,.62);
+          backdrop-filter: blur(8px); display: grid; place-items: center; padding: 20px;
+          animation: fade .25s ease;
+        }
+        .sheet {
+          width: min(560px, 100%); max-height: 88vh; overflow: auto; border-radius: 24px;
+          background: rgba(15,23,42,.92); border: 1px solid rgba(255,255,255,.25); color: #fff;
+        }
+        .sheet-img { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; }
+        .sheet-body { padding: 24px 26px 28px; }
+        .sheet-body h2 { font-size: 32px; margin: 8px 0 10px; }
+        .sheet-desc { line-height: 1.6; color: rgba(255,255,255,.85); font-weight: 300; }
+        .sheet-list { margin: 16px 0 0 18px; line-height: 1.9; color: rgba(255,255,255,.9); }
+        .sheet-meta { margin-top: 16px; font-weight: 700; font-size: 14px; letter-spacing: 1px; }
+        .close-btn {
+          min-height: 52px; padding: 0 26px; border-radius: 999px; cursor: pointer;
+          background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.3);
+          color: #fff; font: inherit; font-weight: 700;
+        }
+        .cards { padding: 36px 20px 44px; }
           .card { max-width: none; }
           .about { padding: 36px 20px 56px; }
           .about :global(.about-av) { width: 96px; height: 96px; }
         }
         @media (prefers-reduced-motion: reduce) {
-          .hero, .about, .wave-bg, .wave { animation: none; }
+          .hero, .about, .wave-bg, .wave, .bg { animation: none; }
           .tile, .bg { transition: none; }
         }
       `}</style>
