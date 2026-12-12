@@ -39,6 +39,16 @@ const PROJECTS = [
     meta: "Next.js · Tailwind CSS · CMS",
     detail: ["Berita, galeri, jurusan, agenda, prestasi", "CMS 3 role: Administrator, Guru, Siswa", "PR to-do list dari guru ke siswa", "PPDB online + upload PDF, kuota & saklar buka/tutup"],
   },
+  {
+    id: "iddm",
+    name: "IDDM",
+    img: "/projects/iddm.jpg",
+    href: "https://github.com/reyzzprjkt/iddm",
+    label: "github.com/reyzzprjkt/iddm",
+    desc: "Indonesian Download Manager — download manager open source ala IDM, gratis tanpa langganan. Mesin Rust, desktop + Android.",
+    meta: "Rust · Tauri · React",
+    detail: ["Download multi-koneksi segmented, pause/resume persisten", "Folder rapi otomatis: IDDM/Compressed, IDDM/Video, dst", "Tema terang/gelap + warna aksen bisa diatur di aplikasi", "Open source MIT, installer Windows + APK Android via CI"],
+  },
   { id: "soon1", name: "Coming Soon", soon: true, desc: "Project berikutnya lagi disiapin. Tunggu aja.", meta: "Segera hadir" },
   { id: "soon2", name: "Coming Soon", soon: true, desc: "Satu lagi masih rahasia. Yang jelas, gak bakal biasa aja.", meta: "Segera hadir" },
 ];
@@ -186,8 +196,8 @@ export default function Home() {
             <div className="cards">
               <div className="card">
                 <p className="t">PROJECT</p>
-                <p className="v">3 live · 2 coming soon</p>
-                <p className="s">macOS · Windows · SMK Anomali</p>
+                <p className="v">4 live · 2 coming soon</p>
+                <p className="s">macOS · Windows · SMK Anomali · IDDM</p>
               </div>
               <div className="card">
                 <p className="t">STACK</p>
