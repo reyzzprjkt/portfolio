@@ -77,6 +77,10 @@ export default function Home() {
   const [sel, setSel] = useState(0);
   const [skill, setSkill] = useState(null);
   const [detail, setDetail] = useState(false);
+  const [panel, setPanel] = useState(null);
+  const [query, setQuery] = useState("");
+  const [waveOn, setWaveOn] = useState(true);
+  const [cardsOn, setCardsOn] = useState(true);
   const [clock, setClock] = useState("");
   const project = PROJECTS[sel];
 
@@ -107,7 +111,7 @@ export default function Home() {
   return (
     <main className="ps">
       <div className="bg" key={bg} style={{ backgroundImage: `url(${bg})` }} aria-hidden="true" />
-      {(tab === "about" || project.soon) && (
+      {waveOn && (tab === "about" || project.soon) && (
         <div className="wave-bg" aria-hidden="true">
           <svg viewBox="0 0 1440 900" preserveAspectRatio="none">
             <defs>
@@ -140,9 +144,15 @@ export default function Home() {
             <button className={tab === "about" ? "on" : ""} onClick={() => setTab("about")}>About</button>
           </nav>
           <div className="right">
-            <Search size={22} strokeWidth={2} aria-hidden="true" />
-            <Settings size={23} strokeWidth={1.8} aria-hidden="true" />
-            <Avatar className="av" />
+            <button className="icon-btn" onClick={() => setPanel("search")} aria-label="Cari project">
+              <Search size={22} strokeWidth={2} aria-hidden="true" />
+            </button>
+            <button className="icon-btn" onClick={() => setPanel("settings")} aria-label="Pengaturan">
+              <Settings size={23} strokeWidth={1.8} aria-hidden="true" />
+            </button>
+            <button className="icon-btn av-btn" onClick={() => setTab("about")} aria-label="Profil Rizqi">
+              <Avatar className="av" />
+            </button>
             <span className="clock">{clock}</span>
           </div>
         </header>
@@ -193,7 +203,7 @@ export default function Home() {
               </div>
             </section>
 
-            <div className="cards">
+            {cardsOn && <div className="cards">
               <div className="card">
                 <p className="t">PROJECT</p>
                 <p className="v">4 live · 2 coming soon</p>
@@ -209,7 +219,7 @@ export default function Home() {
                 <p className="v">{project.soon ? "Segera hadir" : "Live"}</p>
                 <p className="s">{project.soon ? "Lagi disiapin" : project.label}</p>
               </div>
-            </div>
+            </div>}
           </>
         ) : (
           <section className="about">
@@ -267,6 +277,42 @@ export default function Home() {
           </section>
         )}
       </div>
+
+      {panel && (
+        <div className="overlay" role="dialog" aria-modal="true" onClick={() => setPanel(null)}>
+          <div className="sheet panel-sheet" onClick={(e) => e.stopPropagation()}>
+            <div className="sheet-body">
+              {panel === "search" ? (
+                <>
+                  <h2>Cari Project</h2>
+                  <input className="search-input" autoFocus placeholder="Ketik nama project…" value={query}
+                    onChange={(e) => setQuery(e.target.value)} aria-label="Cari project" />
+                  <div className="search-list">
+                    {PROJECTS.map((p, i) => ({ p, i }))
+                      .filter(({ p }) => p.name.toLowerCase().includes(query.toLowerCase()))
+                      .map(({ p, i }) => (
+                        <button key={p.id} className="search-item" onClick={() => { setSel(i); setTab("projects"); setPanel(null); setQuery(""); }}>
+                          <b>{p.name}</b><span>{p.soon ? "Segera hadir" : p.label}</span>
+                        </button>
+                      ))}
+                  </div>
+                </>
+              ) : (
+                <>
+                  <h2>Pengaturan</h2>
+                  <button className="search-item" onClick={() => setWaveOn(!waveOn)}>
+                    <b>Animasi gelombang</b><span>{waveOn ? "Nyala" : "Mati"}</span>
+                  </button>
+                  <button className="search-item" onClick={() => setCardsOn(!cardsOn)}>
+                    <b>Kartu info</b><span>{cardsOn ? "Tampil" : "Sembunyi"}</span>
+                  </button>
+                </>
+              )}
+              <div className="row"><button className="close-btn" onClick={() => setPanel(null)}>Tutup</button></div>
+            </div>
+          </div>
+        </div>
+      )}
 
       {detail && (
         <div className="overlay" role="dialog" aria-modal="true" aria-label={`Detail ${project.name}`} onClick={() => setDetail(false)}>
@@ -386,6 +432,27 @@ export default function Home() {
           backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center;
           font-size: 20px; letter-spacing: 2px; color: #fff;
         }
+        .icon-btn {
+          background: none; border: 0; color: #fff; cursor: pointer; padding: 6px;
+          display: inline-flex; align-items: center; border-radius: 999px; min-height: 44px;
+        }
+        .icon-btn:hover { background: rgba(255,255,255,.16); }
+        .panel-sheet { width: min(440px, 100%); }
+        .search-input {
+          width: 100%; min-height: 52px; border-radius: 999px; padding: 0 20px; font: inherit;
+          border: 1px solid rgba(255,255,255,.35); background: rgba(255,255,255,.12); color: #fff;
+          margin: 6px 0 14px; outline: none;
+        }
+        .search-input::placeholder { color: rgba(255,255,255,.6); }
+        .search-list { display: grid; gap: 8px; }
+        .search-item {
+          display: flex; justify-content: space-between; align-items: center; gap: 12px;
+          width: 100%; min-height: 52px; padding: 10px 18px; border-radius: 16px; cursor: pointer;
+          background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2);
+          color: #fff; font: inherit; text-align: left; margin-bottom: 8px;
+        }
+        .search-item:hover { background: #fff; color: #0b1226; }
+        .search-item span { opacity: .75; font-size: 14px; }
         .overlay {
           position: fixed; inset: 0; z-index: 20; background: rgba(2,6,23,.62);
           backdrop-filter: blur(8px); display: grid; place-items: center; padding: 20px;
@@ -486,7 +553,28 @@ export default function Home() {
           .sel-label b { font-size: 17px; }
           .sel-label span { font-size: 13px; }
           .hero { padding: 36px 20px 0; }
-          .overlay {
+          .icon-btn {
+          background: none; border: 0; color: #fff; cursor: pointer; padding: 6px;
+          display: inline-flex; align-items: center; border-radius: 999px; min-height: 44px;
+        }
+        .icon-btn:hover { background: rgba(255,255,255,.16); }
+        .panel-sheet { width: min(440px, 100%); }
+        .search-input {
+          width: 100%; min-height: 52px; border-radius: 999px; padding: 0 20px; font: inherit;
+          border: 1px solid rgba(255,255,255,.35); background: rgba(255,255,255,.12); color: #fff;
+          margin: 6px 0 14px; outline: none;
+        }
+        .search-input::placeholder { color: rgba(255,255,255,.6); }
+        .search-list { display: grid; gap: 8px; }
+        .search-item {
+          display: flex; justify-content: space-between; align-items: center; gap: 12px;
+          width: 100%; min-height: 52px; padding: 10px 18px; border-radius: 16px; cursor: pointer;
+          background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2);
+          color: #fff; font: inherit; text-align: left; margin-bottom: 8px;
+        }
+        .search-item:hover { background: #fff; color: #0b1226; }
+        .search-item span { opacity: .75; font-size: 14px; }
+        .overlay {
           position: fixed; inset: 0; z-index: 20; background: rgba(2,6,23,.62);
           backdrop-filter: blur(8px); display: grid; place-items: center; padding: 20px;
           animation: fade .25s ease;
