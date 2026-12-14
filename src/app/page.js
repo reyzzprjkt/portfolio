@@ -47,7 +47,7 @@ const PROJECTS = [
     label: "iddm.reyzzprjkt.my.id",
     desc: "Indonesian Download Manager — download manager open source ala IDM, gratis tanpa langganan. Mesin Rust, desktop + Android.",
     meta: "Rust · Tauri · React",
-    detail: ["Download multi-koneksi segmented, pause/resume persisten", "Folder rapi otomatis: IDDM/Compressed, IDDM/Video, dst", "Tema terang/gelap + warna aksen bisa diatur di aplikasi", "Open source MIT, installer Windows + APK Android via CI"],
+    detail: ["Download multi-koneksi segmented, pause/resume persisten", "Folder rapi otomatis: IDDM/Compressed, IDDM/Video, dst", "Tema terang/gelap + warna aksen bisa diatur di aplikasi", "Open source MIT, rilis v0.1.5: installer Windows + APK Android signed"],
   },
   { id: "soon1", name: "Coming Soon", soon: true, desc: "Project berikutnya lagi disiapin. Tunggu aja.", meta: "Segera hadir" },
   { id: "soon2", name: "Coming Soon", soon: true, desc: "Satu lagi masih rahasia. Yang jelas, gak bakal biasa aja.", meta: "Segera hadir" },
