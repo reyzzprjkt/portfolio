@@ -8,6 +8,7 @@ const inter = Inter({
 });
 
 export const metadata = {
+  verification: { google: "sWndfLDyBHt8ac4T3MTdwt9e4Hh9inXJnIcGMcO7uM8" },
   metadataBase: new URL("https://reyzzprjkt.my.id"),
   title: "Rizqi (@reyzzprjkt) — Freelance Vibe Engineer",
   description:
