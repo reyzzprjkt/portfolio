@@ -49,6 +49,16 @@ const PROJECTS = [
     meta: "Rust · Tauri · React",
     detail: ["Download multi-koneksi segmented, pause/resume persisten", "Folder rapi otomatis: IDDM/Compressed, IDDM/Video, dst", "Tema terang/gelap + warna aksen bisa diatur di aplikasi", "Open source MIT, rilis v0.1.5: installer Windows + APK Android signed"],
   },
+  {
+    id: "ngirit",
+    name: "Ngirit",
+    img: "/projects/ngirit.jpg",
+    href: "https://github.com/reyzzprjkt/ngirit",
+    label: "github.com/reyzzprjkt/ngirit",
+    desc: "Skill hemat token Bahasa Indonesia buat AI coding agent. Ngapain boros token, kalau irit bisa.",
+    meta: "Markdown skill · Benchmark Node.js",
+    detail: ["Output −68% di benchmark terbuka, tes tetap lolos", "3 pilar: ngomong irit, kode minimal, baca seperlunya", "Level irit / super irit / pelit", "Install plugin Claude Code + Codex, atau tempel AGENTS.md"],
+  },
   { id: "soon1", name: "Coming Soon", soon: true, desc: "Project berikutnya lagi disiapin. Tunggu aja.", meta: "Segera hadir" },
   { id: "soon2", name: "Coming Soon", soon: true, desc: "Satu lagi masih rahasia. Yang jelas, gak bakal biasa aja.", meta: "Segera hadir" },
 ];
@@ -206,8 +216,8 @@ export default function Home() {
             {cardsOn && <div className="cards">
               <div className="card">
                 <p className="t">PROJECT</p>
-                <p className="v">4 live · 2 coming soon</p>
-                <p className="s">macOS · Windows · SMK Anomali · IDDM</p>
+                <p className="v">5 live · 2 coming soon</p>
+                <p className="s">macOS · Windows · SMK Anomali · IDDM · Ngirit</p>
               </div>
               <div className="card">
                 <p className="t">STACK</p>
