@@ -6,10 +6,10 @@ const T = {
     nav: ["Projects", "The Lineup", "About", "Contact"], hello: "Say Hello",
     h1a: "Selamat datang di", h1b: "tempat gabut", h1c: "saya.",
     bio: "Dari sebuah ide gabut — iseng-iseng berhadiah, yang awalnya cuma coba bikin ah, lama-lama jadi beneran. Di sini isinya hasil gabut yang kepakai. Sisanya? Just Do It.",
-    see: "Lihat Project", micro: "5 Project Live · Open Source ·",
-    sec1: <>Lima project.<br />Satu <em>wadah.</em></>,
-    lead1: "OS di browser, website sekolah + CMS, download manager, sampai skill hemat token. Semuanya live, semuanya bisa diklik — bukan gambar diam.",
-    soon: "Dua project lagi lagi dimasak. Pantengin aja.",
+    see: "Lihat Project", micro: "7 Project · 2 Masih Dimasak ·",
+    sec1: <>Tujuh project.<br />Satu <em>wadah.</em></>,
+    lead1: "OS di browser, website sekolah + CMS, download manager, skill hemat token, manajer sosmed, sampai server lokal. Lima live bisa diklik, dua lagi masih dimasak.",
+    soon: "Masih ada yang lagi dimasak. Pantengin aja.",
     prin: [
       ["Semua tombol harus fungsi", "Gak ada tombol pajangan. Setiap kontrol yang kelihatan, harus beneran kerja."],
       ["Ringan di perangkat apa pun", "Dibuka dari mana aja tetap ngebut. Ringan, tapi tetap kerasa hidup."],
@@ -24,10 +24,10 @@ const T = {
     nav: ["Projects", "The Lineup", "About", "Contact"], hello: "Say Hello",
     h1a: "Selamat datang di", h1b: "tempat gabut", h1c: "saya.",
     bio: "From one idle idea — just messing around, until let me try building that turned into something real. This is where the useful results of doing nothing live. The rest? Just Do It.",
-    see: "See Projects", micro: "5 Live Projects · Open Source ·",
-    sec1: <>Five projects.<br />One <em>home.</em></>,
-    lead1: "Operating systems in the browser, a school website + CMS, a download manager, and a token-saving skill. All live, all clickable — not static pictures.",
-    soon: "Two more projects are cooking. Stay tuned.",
+    see: "See Projects", micro: "7 Projects · 2 Still Cooking ·",
+    sec1: <>Seven projects.<br />One <em>home.</em></>,
+    lead1: "Operating systems in the browser, a school website + CMS, a download manager, a token-saving skill, a social media manager, and a local server. Five live and clickable, two still cooking.",
+    soon: "More is still cooking. Stay tuned.",
     prin: [
       ["Every button must work", "No decorative buttons. Every visible control has to actually do something."],
       ["Light on any device", "Fast wherever you open it. Light, yet alive."],
@@ -56,6 +56,12 @@ const PROJECTS = [
   { img: "/projects/shots/ngirit-agent.png", icon: "/projects/icons/ngirit-artcraft.png", cat: "AI Skill", a: "Ngi", b: "rit", acc: "#d6336c",
     desc: {id:"Skill hemat token Bahasa Indonesia buat AI coding agent. Ngapain boros token, kalau irit bisa.",en:"Indonesian token-saving skill for AI coding agents. Why waste tokens when you can save them."},
     slug: "ngirit", url: "https://github.com/reyzzprjkt/ngirit", stack: "Markdown · Benchmark" },
+  { img: "/projects/shots/socioly-1.png", icon: "/projects/icons/socioly-artcraft.png", cat: {id:"Manajer Sosmed",en:"Social Media Manager"}, a: "Socio", b: "ly", acc: "#925a2b",
+    desc: {id:"Semua akun sosmed satu dapur buat affiliate + UMKM. Login sekali, jadwal post/status/pesan. Masih dimasak.",en:"All your social accounts in one kitchen for affiliates + SMBs. Log in once, schedule posts/status/messages. Still cooking."},
+    slug: "socioly", url: "", status: {id:"Masih dimasak",en:"Still cooking"}, stack: "Desktop · Scheduler" },
+  { img: "/projects/shots/larvagon-1.png", icon: "/projects/icons/larvagon-artcraft.png", cat: {id:"Server Lokal",en:"Local Server"}, a: "Larva", b: "gon", acc: "#0ca678",
+    desc: {id:"Server lokal ringan ala Laragon: Apache + Nginx + PHP + MariaDB, domain .test otomatis. Masih dimasak.",en:"A light Laragon-style local server: Apache + Nginx + PHP + MariaDB, automatic .test domains. Still cooking."},
+    slug: "larvagon", url: "", status: {id:"Masih dimasak",en:"Still cooking"}, stack: "Apache · Nginx · PHP · MariaDB" },
 ];
 
 export default function Home() {
@@ -152,13 +158,13 @@ export default function Home() {
               <img className="ic" src={p.icon} alt="" />
               <h3>{p.a}<span>{p.b}</span></h3>
               <p>{p.desc[lang]}</p>
-              <div className="chips"><span>Live</span><span>{p.stack}</span><span>2026</span></div>
+              <div className="chips"><span>{p.status ? p.status[lang] : "Live"}</span><span>{p.stack}</span><span>2026</span></div>
               <a className="explore" href={`/projects/${p.slug}`}>Explore {p.a}{p.b} →</a>
             </div>
           </div>
         ))}
         <div className="lineup soon-cell">
-          <p className="meta"><b>06</b><span>Coming Soon</span></p>
+          <p className="meta"><b>08</b><span>Coming Soon</span></p>
           <div className="body soon-body">
             <img className="ic soon-ic" src="/projects/icons/coming-soon-artcraft.jpg" alt="" />
             <h3>Coming<span>Soon</span></h3>

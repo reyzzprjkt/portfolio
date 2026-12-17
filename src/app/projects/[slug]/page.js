@@ -68,9 +68,9 @@ export default async function ProjectPage({ params }) {
       `}</style>
       <header className="pd-head">
         <a className="pd-mono" href="/">← ReyzzPrjkt</a>
-        <a className="pd-mono pd-open" href={p.url} target="_blank" rel="noreferrer">Buka Project ↗</a>
+        {p.url ? <a className="pd-mono pd-open" href={p.url} target="_blank" rel="noreferrer">Buka Project ↗</a> : <span className="pd-mono pd-open">{p.status}</span>}
       </header>
-      <div className="pd-row pd-mono"><span>{num} / {p.name}</span><span>Project · Live</span></div>
+      <div className="pd-row pd-mono"><span>{num} / {p.name}</span><span>Project · {p.status || "Live"}</span></div>
 
       <section className="pd-hero">
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -79,7 +79,7 @@ export default async function ProjectPage({ params }) {
         <h1>{p.tagline.split(",")[0]}, <em>{p.tagline.split(",").slice(1).join(",").trim() || "langsung coba."}</em></h1>
         <p className="pd-story">{p.story}</p>
         <div className="pd-btns">
-          <a className="pd-btn solid pd-mono" href={p.url} target="_blank" rel="noreferrer">↗ Buka Project</a>
+          {p.url ? <a className="pd-btn solid pd-mono" href={p.url} target="_blank" rel="noreferrer">↗ Buka Project</a> : <span className="pd-btn solid pd-mono" aria-disabled="true" style={{opacity:.55,cursor:"not-allowed"}}>🍳 {p.status}</span>}
           <a className="pd-btn pd-mono" href="/#lineup">Project Lain</a>
         </div>
       </section>
@@ -125,8 +125,8 @@ export default async function ProjectPage({ params }) {
 
       <section className="pd-cta">
         <p className="pd-mono" style={{ color: "var(--mut)" }}>Just Do It.</p>
-        <h2>Cobain <em>{p.name}.</em></h2>
-        <a className="pd-btn solid pd-mono" href={p.url} target="_blank" rel="noreferrer">↗ Buka Sekarang</a>
+        <h2>{p.url ? <>Cobain <em>{p.name}.</em></> : <>Tungguin <em>{p.name}.</em></>}</h2>
+        {p.url ? <a className="pd-btn solid pd-mono" href={p.url} target="_blank" rel="noreferrer">↗ Buka Sekarang</a> : <span className="pd-btn solid pd-mono" aria-disabled="true" style={{opacity:.55,cursor:"not-allowed"}}>🍳 {p.status} — belum dirilis</span>}
       </section>
       <footer className="pd-foot pd-mono"><span>© ReyzzPrjkt</span><span>Tempat gabut yang kepakai</span></footer>
     </main>

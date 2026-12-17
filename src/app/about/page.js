@@ -64,7 +64,7 @@ export default function About() {
         <p className="ab-label ab-mono">Hasil Gabut</p>
         <ul className="ab-list">
           {PROJECTS.map((p) => (
-            <li key={p.slug}><a href={`/projects/${p.slug}`}>{p.name}</a><span> — {p.url.replace("https://", "")}</span></li>
+            <li key={p.slug}><a href={`/projects/${p.slug}`}>{p.name}</a><span> — {p.url ? p.url.replace("https://", "") : p.status}</span></li>
           ))}
         </ul>
         <p className="ab-label ab-mono">Nongol di Sini</p>

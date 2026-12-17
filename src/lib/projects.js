@@ -19,4 +19,12 @@ export const PROJECTS = [
     tagline:"Ngapain boros token, kalau irit bisa.",
     story:"Skill Bahasa Indonesia buat AI coding agent biar hemat token: ngomong irit, kode minimal, baca seperlunya. Benchmark jujur — output turun 68%, balik modal sekitar 5 tugas per sesi. Open source, MIT.",
     features:["Output AI turun 68% di benchmark","Level irit / super irit / pelit","Bahasa Indonesia, identitas sendiri","Open source MIT di GitHub"] },
+  { slug:"socioly", shots:["/projects/shots/socioly-1.png","/projects/shots/socioly-2.png"], name:"Socioly", title:"Socioly - ReyzzPrjkt", img:"/projects/shots/socioly-1.png", icon:"/projects/icons/socioly-artcraft.png", acc:"#925a2b", url:"", status:"Masih dimasak", stack:["Desktop App","Baileys","Scheduler"],
+    tagline:"Semua akun sosmed, satu dapur.",
+    story:"Manajer sosmed desktop buat affiliate dan UMKM: login sekali, sesi nempel kayak WA Web. Postingan, status, dan pesan bisa dijadwalkan; draft, link affiliate, template caption, dan statistik ngumpul di satu tempat. Status jujur: Fase 0 sudah terbukti jalan di lab — sesi WhatsApp, scheduler, dan draft beres. Installer belum, kirim WhatsApp asli belum dites. Masih dimasak, belum bisa dicoba publik.",
+    features:["Login sekali via QR, sesi tetap nempel","Jadwal post, status & pesan otomatis","Draft, link affiliate & template caption","Statistik buat affiliate + UMKM"] },
+  { slug:"larvagon", shots:["/projects/shots/larvagon-1.png","/projects/shots/larvagon-2.png"], name:"Larvagon", title:"Larvagon - ReyzzPrjkt", img:"/projects/shots/larvagon-1.png", icon:"/projects/icons/larvagon-artcraft.png", acc:"#0ca678", url:"", status:"Masih dimasak", stack:["Apache","Nginx","PHP","MariaDB"],
+    tagline:"Server lokal ringan, ala Laragon.",
+    story:"Server lokal buat ngoding web tanpa ribet: Apache dan Nginx dua-duanya, PHP, MariaDB — semua portable, sekali klik nyala. Folder project otomatis jadi domain .test, HTTPS lokal, ada DB manager ringan. Status jujur: Fase 1–2 sudah terbukti di lab Linux. Versi Windows dan installer belum. Masih dimasak, belum dirilis.",
+    features:["Apache + Nginx + PHP + MariaDB portable","Domain .test otomatis per folder project","HTTPS lokal dengan CA sendiri","DB manager ringan + backup .sql sekali klik"] },
 ];
