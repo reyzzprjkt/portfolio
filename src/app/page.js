@@ -93,12 +93,6 @@ export default function Home() {
     <main data-dark={dark ? "1" : undefined}>
       <header>
         <a className="logo" href="#" aria-label="Reyzz Prjkt — home"><img src="/rp-logo.svg" alt="RP" /><span className="wordmark">Reyzz<em>Prjkt</em></span></a>
-        <nav>
-          <a href="#projects">Projects</a>
-          <a href="#lineup">The Lineup</a>
-          <a href="/about">About</a>
-          <a href="#contact">Contact</a>
-        </nav>
         <div className="langwrap">
           <button className="hbtn" onClick={() => setLangOpen(!langOpen)} aria-haspopup="listbox" aria-expanded={langOpen}>
             <span className="lang-label">{lang === "id" ? "ID" : "EN"}</span><span className="globe" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg></span> <span aria-hidden="true">▾</span>
@@ -125,7 +119,7 @@ export default function Home() {
         <p>{t.bio}</p>
         <div className="btns">
           <a className="btn black" href="#projects">{t.see}</a>
-          <a className="btn line" href="https://github.com/reyzzprjkt">GitHub</a>
+          <a className="btn line" href="/apps">{lang === "id" ? "Aplikasi" : "Apps"}</a>
         </div>
         <p className="micro mono">{t.micro} <b>Next.js React Tailwind</b></p>
       </div>
@@ -180,8 +174,7 @@ export default function Home() {
           ? "Awalnya cuma buat senang-senang sendiri. Lama-lama ada yang pakai, ada yang nungguin update-nya. Ya udah, sekalian gw rawat beneran."
           : "It started as fun for myself. Then people started using it, waiting for updates. So I maintain it properly now."}</p>
         <div className="quote-btns">
-          <a className="btn black" href="#lineup">{lang === "id" ? "App Lainnya" : "More Apps"}</a>
-          <a className="btn ghost" href="/about">About</a>
+          <a className="btn black app-btn" href="/apps"><span>{lang === "id" ? "App Lainnya" : "More Apps"}</span><span className="app-arrow">→</span></a>
         </div>
       </div>
       <div className="cta reveal" id="contact">
@@ -338,10 +331,17 @@ header nav{margin-left:auto}
 .langmenu button.on::after{content:" ✓"}
 .reveal{opacity:0;transform:translateY(36px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
 .reveal.in{opacity:1;transform:none}
-.globe{display:none}
+.globe{display:inline-flex;vertical-align:-4px;color:var(--ink)}
+.langwrap{margin-left:auto}
+.darkbtn{color:var(--ink)}
+header{border-bottom:1px solid var(--ink)}
+header .logo{border-right:1px solid var(--ink)}
+.langwrap{border-left:1px solid var(--ink)}
+.hbtn{border-left:1px solid var(--ink)}
+.langwrap .hbtn{border-left:0}
+header .dl{border-left:1px solid var(--ink)}
 @media(max-width:760px){
   header nav{display:none}
-  .darkbtn{display:none}
   .lang-label{display:none}
   .globe{display:inline-flex;vertical-align:-4px}
   .langwrap{margin-left:auto}
@@ -385,6 +385,13 @@ background-size:72px 72px;background-position:center top}
 .quote-sec p{font-size:18px;line-height:1.75;color:var(--mut);max-width:680px;margin:0 auto}
 .quote-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:32px}
 .quote-btns .btn{flex:none;padding:0 34px}
+.app-btn{gap:10px;overflow:hidden;position:relative;transition:transform .18s,box-shadow .18s}
+.app-btn:hover{transform:translateY(-3px);box-shadow:0 10px 0 var(--blue)}
+.app-btn:active{transform:translateY(1px) scale(.97);box-shadow:0 3px 0 var(--blue)}
+.app-arrow{display:inline-block;animation:bob 1.4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+.cell.flash{animation:cellflash .7s ease both}
+@keyframes cellflash{0%{outline:3px solid var(--blue);outline-offset:-3px}100%{outline:3px solid transparent;outline-offset:-3px}}
 .quote-btns .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
 .foot-about{display:flex;gap:16px;align-items:center;margin-top:22px;max-width:420px}
 .foot-about img{width:64px;height:64px;object-fit:cover;object-position:top;filter:grayscale(1);transition:filter .45s ease;border:1px solid var(--line)}
