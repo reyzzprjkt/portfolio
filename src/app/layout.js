@@ -10,26 +10,30 @@ const inter = Inter({
 export const metadata = {
   verification: { google: "sWndfLDyBHt8ac4T3MTdwt9e4Hh9inXJnIcGMcO7uM8" },
   metadataBase: new URL("https://reyzzprjkt.my.id"),
-  title: "Rizqi (@reyzzprjkt) — Freelance Vibe Engineer",
+  title: "ReyzzPrjkt",
   description:
-    "Halo, gw Rizqi dari Ngoro, Jombang. Gw suka bikin website yang gak cuma enak dilihat, tapi juga enak dipakai. Sisanya? Just Do It.",
+    "Selamat datang di tempat gabut saya. Dari sebuah ide gabut — iseng-iseng berhadiah, lama-lama jadi beneran. Sisanya? Just Do It.",
   icons: {
-    icon: "/favicon.svg",
+    icon: [
+      { url: "/favicon.svg", type: "image/svg+xml" },
+      { url: "/icon.png", type: "image/png", sizes: "1024x1024" },
+    ],
+    apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
   },
   openGraph: {
     type: "website",
     url: "https://reyzzprjkt.my.id",
-    siteName: "Rizqi — Freelance Vibe Engineer",
-    title: "Rizqi (@reyzzprjkt) — Freelance Vibe Engineer",
+    siteName: "ReyzzPrjkt",
+    title: "ReyzzPrjkt",
     description:
-      "Freelance vibe engineer dari Ngoro, Jombang. Bikin website yang gak cuma enak dilihat, tapi juga enak dipakai. Just Do It.",
+      "Dari sebuah ide gabut — iseng-iseng berhadiah, lama-lama jadi beneran. Just Do It.",
     locale: "id_ID",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Rizqi (@reyzzprjkt) — Freelance Vibe Engineer",
+    title: "ReyzzPrjkt",
     description:
-      "Freelance vibe engineer dari Ngoro, Jombang. Bikin website yang gak cuma enak dilihat, tapi juga enak dipakai. Just Do It.",
+      "Dari sebuah ide gabut — iseng-iseng berhadiah, lama-lama jadi beneran. Just Do It.",
   },
 };
 
@@ -40,6 +44,11 @@ const themeScript = `(function(){try{var t=localStorage.getItem("rizqi-theme");i
 export default function RootLayout({ children }) {
   return (
     <html lang="id" className={inter.variable} suppressHydrationWarning>
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800;900&family=Instrument+Serif:ital@1&family=Inter:wght@400;500;600&family=Geist+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+      </head>
       <body>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         {children}

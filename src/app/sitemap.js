@@ -1,3 +1,5 @@
+import { PROJECTS } from "../lib/projects";
+
 export default function sitemap() {
   return [
     {
@@ -5,5 +7,10 @@ export default function sitemap() {
       changeFrequency: "weekly",
       priority: 1,
     },
+    ...PROJECTS.map((p) => ({
+      url: `https://reyzzprjkt.my.id/projects/${p.slug}`,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    })),
   ];
 }

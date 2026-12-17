@@ -1,10 +1,16 @@
 import { ImageResponse } from "next/og";
+import { readFile } from "node:fs/promises";
+import path from "node:path";
 
-export const alt = "Rizqi (@reyzzprjkt) — Freelance Vibe Engineer";
+export const alt = "ReyzzPrjkt — Selamat datang di tempat gabut saya";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-export default function OpengraphImage() {
+export default async function OpengraphImage() {
+  const [adjust, other] = await Promise.all([
+    readFile(path.join(process.cwd(), "public/fonts/adjust-smile.otf")),
+    readFile(path.join(process.cwd(), "public/fonts/other-hand.otf")),
+  ]);
   return new ImageResponse(
     (
       <div
@@ -13,56 +19,41 @@ export default function OpengraphImage() {
           height: "100%",
           display: "flex",
           flexDirection: "column",
+          alignItems: "center",
           justifyContent: "center",
-          padding: "72px 84px",
-          background: "#ffffff",
-          color: "#0f1419",
-          fontFamily: "sans-serif",
+          background: "#f2f1ee",
+          color: "#101014",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 28 }}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="https://avatars.githubusercontent.com/u/329869979?v=4"
-            width={132}
-            height={132}
-            style={{ borderRadius: "50%", objectFit: "cover" }}
-            alt=""
-          />
-          <div style={{ display: "flex", flexDirection: "column" }}>
-            <div style={{ fontSize: 64, fontWeight: 800, lineHeight: 1.05 }}>Rizqi</div>
-            <div style={{ fontSize: 34, color: "#536471" }}>@reyzzprjkt</div>
-          </div>
+        <div style={{ display: "flex", alignItems: "baseline" }}>
+          <span style={{ fontFamily: "Adjust Smile", fontSize: 170 }}>Reyzz</span>
+          <span style={{ fontFamily: "Other Hand", fontSize: 170, color: "#1659c4", transform: "translateY(14px)" }}>Prjkt</span>
         </div>
-        <div style={{ marginTop: 44, fontSize: 40, lineHeight: 1.35, maxWidth: 980 }}>
-          Freelance vibe engineer dari Ngoro, Jombang. Desain dan bangun website
-          yang terasa hidup, detail, dan enak dipakai.
+        <div style={{ marginTop: 28, fontSize: 40, fontFamily: "sans-serif" }}>
+          Selamat datang di tempat gabut saya.
         </div>
         <div
           style={{
-            marginTop: 40,
+            marginTop: 36,
             display: "flex",
-            alignItems: "center",
-            gap: 18,
-            fontSize: 30,
-            color: "#536471",
+            background: "#101014",
+            color: "#ffffff",
+            padding: "14px 36px",
+            fontSize: 26,
+            letterSpacing: 4,
+            fontFamily: "monospace",
           }}
         >
-          <span
-            style={{
-              background: "#0f1419",
-              color: "#ffffff",
-              borderRadius: 999,
-              padding: "10px 28px",
-              fontWeight: 700,
-            }}
-          >
-            Just Do It.
-          </span>
-          <span>reyzzprjkt.my.id</span>
+          REYZZPRJKT.MY.ID
         </div>
       </div>
     ),
-    size,
+    {
+      ...size,
+      fonts: [
+        { name: "Adjust Smile", data: adjust, style: "normal" },
+        { name: "Other Hand", data: other, style: "normal" },
+      ],
+    },
   );
 }
