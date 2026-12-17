@@ -53,7 +53,7 @@ const PROJECTS = [
   { img: "/projects/shots/iddm-1.png", icon: "/projects/icons/iddm-artcraft.jpg", cat: "Download Manager", a: "ID", b: "DM", acc: "#0b82ff",
     desc: {id:"Indonesian Download Manager — open source ala IDM, gratis tanpa langganan. Mesin Rust.",en:"Indonesian Download Manager — open-source IDM-style, free forever. Rust engine."},
     slug: "iddm", url: "https://iddm.reyzzprjkt.my.id", stack: "Rust · Tauri · Android" },
-  { img: "/projects/shots/ngirit-agent.png", icon: "/projects/ngirit.jpg", cat: "AI Skill", a: "Ngi", b: "rit", acc: "#d6336c",
+  { img: "/projects/shots/ngirit-agent.png", icon: "/projects/icons/ngirit-artcraft.png", cat: "AI Skill", a: "Ngi", b: "rit", acc: "#d6336c",
     desc: {id:"Skill hemat token Bahasa Indonesia buat AI coding agent. Ngapain boros token, kalau irit bisa.",en:"Indonesian token-saving skill for AI coding agents. Why waste tokens when you can save them."},
     slug: "ngirit", url: "https://github.com/reyzzprjkt/ngirit", stack: "Markdown · Benchmark" },
 ];
@@ -117,7 +117,7 @@ export default function Home() {
       <div className="hero">
         <div className="orbit" aria-hidden="true" />
         <img className="orb-ic" src="/projects/icons/macos-portfolio-artcraft.jpg" alt="" style={{ left: -30, top: "26%" }} />
-        <img className="orb-ic" src="/projects/ngirit.jpg" alt="" style={{ left: "30%", top: -46 }} />
+        <img className="orb-ic" src="/projects/icons/ngirit-artcraft.png" alt="" style={{ left: "30%", top: -46 }} />
         <img className="orb-ic" src="/avatar.jpg" alt="" style={{ right: "12%", top: -40 }} />
         <img className="orb-ic" src="/projects/icons/iddm-artcraft.jpg" alt="" style={{ right: "4%", top: "20%" }} />
         <div className="word" aria-label="ReyzzPrjkt"><span>Reyzz</span><span className="word-b" style={{ animationDelay: "0.25s" }}>Prjkt</span></div>

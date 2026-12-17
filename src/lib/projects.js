@@ -15,7 +15,7 @@ export const PROJECTS = [
     tagline:"Download manager gratis, tanpa langganan.",
     story:"Indonesian Download Manager — ala IDM tapi open source dan gratis selamanya. Mesinnya Rust, jalan di Android dan Windows. Berawal dari kesel sama download manager yang minta langganan.",
     features:["Mesin download Rust, kencang & ringan","Android + Windows, open source MIT","Kategori file otomatis rapi","Gratis, tanpa langganan"] },
-  { slug:"ngirit", shots:["/projects/shots/ngirit-agent.png","/projects/shots/ngirit-1.png"], name:"Ngirit", title:"Ngirit - ReyzzPrjkt", img:"/projects/ngirit.jpg", icon:"/projects/ngirit.jpg", acc:"#d6336c", url:"https://github.com/reyzzprjkt/ngirit", stack:["Markdown","Benchmark"],
+  { slug:"ngirit", shots:["/projects/shots/ngirit-agent.png","/projects/shots/ngirit-1.png"], name:"Ngirit", title:"Ngirit - ReyzzPrjkt", img:"/projects/ngirit.jpg", icon:"/projects/icons/ngirit-artcraft.png", acc:"#d6336c", url:"https://github.com/reyzzprjkt/ngirit", stack:["Markdown","Benchmark"],
     tagline:"Ngapain boros token, kalau irit bisa.",
     story:"Skill Bahasa Indonesia buat AI coding agent biar hemat token: ngomong irit, kode minimal, baca seperlunya. Benchmark jujur — output turun 68%, balik modal sekitar 5 tugas per sesi. Open source, MIT.",
     features:["Output AI turun 68% di benchmark","Level irit / super irit / pelit","Bahasa Indonesia, identitas sendiri","Open source MIT di GitHub"] },
