@@ -19,7 +19,7 @@ export const PROJECTS = [
     tagline:"Ngapain boros token, kalau irit bisa.",
     story:"Skill Bahasa Indonesia buat AI coding agent biar hemat token: ngomong irit, kode minimal, baca seperlunya. Benchmark jujur — output turun 68%, balik modal sekitar 5 tugas per sesi. Open source, MIT.",
     features:["Output AI turun 68% di benchmark","Level irit / super irit / pelit","Bahasa Indonesia, identitas sendiri","Open source MIT di GitHub"] },
-  { slug:"socioly", shots:["/projects/shots/socioly-1.png","/projects/shots/socioly-2.png"], name:"Socioly", title:"Socioly - ReyzzPrjkt", img:"/projects/shots/socioly-1.png", icon:"/projects/icons/socioly-artcraft.png", acc:"#925a2b", url:"", status:"Masih dimasak", stack:["Desktop App","Baileys","Scheduler"],
+  { slug:"socioku", shots:["/projects/shots/socioku-1.png","/projects/shots/socioku-2.png"], name:"Socioku", title:"Socioku - ReyzzPrjkt", img:"/projects/shots/socioku-1.png", icon:"/projects/icons/socioku-artcraft.png", acc:"#925a2b", url:"", status:"Masih dimasak", stack:["Desktop App","Baileys","Scheduler"],
     tagline:"Semua akun sosmed, satu dapur.",
     story:"Manajer sosmed desktop buat affiliate dan UMKM: login sekali, sesi nempel kayak WA Web. Postingan, status, dan pesan bisa dijadwalkan; draft, link affiliate, template caption, dan statistik ngumpul di satu tempat. Status jujur: Fase 0 sudah terbukti jalan di lab — sesi WhatsApp, scheduler, dan draft beres. Installer belum, kirim WhatsApp asli belum dites. Masih dimasak, belum bisa dicoba publik.",
     features:["Login sekali via QR, sesi tetap nempel","Jadwal post, status & pesan otomatis","Draft, link affiliate & template caption","Statistik buat affiliate + UMKM"] },
